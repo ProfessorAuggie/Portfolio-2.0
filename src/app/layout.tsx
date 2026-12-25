@@ -1,26 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { PortfolioProvider } from "@/components/PortfolioProvider";
 import { SITE_URL } from "@/data/portfolio";
 import "./globals.css";
 
-const barlowCondensed = Barlow_Condensed({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
+const barlowCondensed = localFont({
+  src: [
+    { path: "./fonts/barlow-condensed-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/barlow-condensed-700.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/barlow-condensed-800.woff2", weight: "800", style: "normal" },
+  ],
   variable: "--font-barlow-condensed",
   display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const inter = localFont({
+  src: "./fonts/inter-variable.woff2",
+  weight: "400 700",
+  style: "normal",
   variable: "--font-inter",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-variable.woff2",
+  weight: "400 600",
+  style: "normal",
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
