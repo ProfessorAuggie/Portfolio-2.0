@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { ArrowUpRight, CheckCircle2, Code2, ExternalLink, FolderOpen } from "lucide-react";
 import { PROJECTS, type ProjectItem } from "@/data/portfolio";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -76,17 +77,38 @@ export function Projects() {
           {PROJECTS.map((project, idx) => (
             <Reveal key={project.id} delayMs={idx * 60}>
               <article className="armor-panel h-full flex flex-col overflow-hidden group">
-                {/* Schematic Header */}
+                {/* Visual / Schematic Header */}
                 <div className="relative border-b border-[var(--line)] bg-[var(--bg)]/60 px-6 pt-5 pb-3">
                   <div className="flex items-center justify-between gap-3 mb-2">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--accent)]">
+                    <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--accent)]">
+                      {project.logo && (
+                        <Image
+                          src={project.logo}
+                          alt=""
+                          width={18}
+                          height={18}
+                          className="h-[18px] w-[18px]"
+                        />
+                      )}
                       {project.caseId}
                     </span>
                     <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">
                       {project.category}
                     </span>
                   </div>
-                  <CaseDiagram id={project.id} />
+                  {project.image ? (
+                    <div className="relative h-32 w-full overflow-hidden border border-[var(--line)] bg-[var(--bg)]">
+                      <Image
+                        src={project.image}
+                        alt={`${project.shortTitle} application preview`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 45vw"
+                        className="object-cover object-top"
+                      />
+                    </div>
+                  ) : (
+                    <CaseDiagram id={project.id} />
+                  )}
                 </div>
 
                 <div className="p-6 flex flex-1 flex-col justify-between gap-6">
@@ -171,9 +193,21 @@ export function Projects() {
       >
         {selected && (
           <div className="space-y-6">
-            <div className="border border-[var(--line)] bg-[var(--bg)] p-4">
-              <CaseDiagram id={selected.id} />
-            </div>
+            {selected.image ? (
+              <div className="relative aspect-[16/10] w-full overflow-hidden border border-[var(--line)] bg-[var(--bg)]">
+                <Image
+                  src={selected.image}
+                  alt={`${selected.shortTitle} application preview`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 720px"
+                  className="object-cover object-top"
+                />
+              </div>
+            ) : (
+              <div className="border border-[var(--line)] bg-[var(--bg)] p-4">
+                <CaseDiagram id={selected.id} />
+              </div>
+            )}
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="border border-[var(--line)] bg-[var(--surface)] p-4">

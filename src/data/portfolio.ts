@@ -43,6 +43,8 @@ export interface ProjectItem {
   tech: string[];
   demoUrl?: string;
   sourceUrl?: string;
+  image?: string;
+  logo?: string;
   problem: string;
   solution: string;
   challenges: string;
@@ -444,6 +446,8 @@ export const PROJECTS: ProjectItem[] = [
     tech: ["React", "TypeScript", "D3.js", "Accessibility"],
     demoUrl: "https://algonerve.vercel.app/",
     sourceUrl: "https://github.com/ProfessorAuggie/AlgoNerve",
+    image: "/images/algonerve.webp",
+    logo: "/images/algonerve-logo.svg",
     problem:
       "Traditional text explanations fail to clearly explain recursive stack traces, dynamic programming transitions, and graph traversal states.",
     solution:
@@ -472,6 +476,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     tech: ["React", "Next.js 15", "Tailwind CSS", "TypeScript"],
     demoUrl: "https://professor-auggie.vercel.app/",
+    sourceUrl: "https://github.com/ProfessorAuggie/MyPortfolio",
     problem:
       "Static portfolio sites often look generic, lack interactive features to engage recruiters, and require manually rebuilding code for stats updates.",
     solution:
@@ -605,6 +610,7 @@ export const CODING_PROFILES: CodingProfile[] = [
     handle: "@profauggie",
     url: "https://www.codechef.com/users/profauggie",
     featured: true,
+    note: "3★ (1650)",
   },
   {
     name: "GitHub",
@@ -631,7 +637,7 @@ export const CODING_PROFILES: CodingProfile[] = [
     name: "Code360",
     handle: "@ProfessorAuggie",
     url: "https://www.codingninjas.com/studio/profile/ProfessorAuggie",
-    note: "Rating 1924",
+    note: "Rating 1924 (Specialist)",
   },
   {
     name: "Codolio",
