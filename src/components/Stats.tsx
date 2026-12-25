@@ -1,12 +1,48 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Activity, GitCommitHorizontal } from "lucide-react";
+import { ArrowUpRight, Activity, Award, GitCommitHorizontal, Flame, TrendingUp } from "lucide-react";
 import { CODING_PROFILES, STATS } from "@/data/portfolio";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Reveal } from "@/components/Reveal";
 import { usePortfolio } from "@/components/PortfolioProvider";
 import type { GitHubStatsResponse } from "@/app/api/github-stats/route";
+
+function WidgetImage({
+  src,
+  alt,
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
+  if (failed) {
+    return (
+      <span className="font-mono text-[11px] text-[var(--muted)] text-center px-3 py-4">
+        {alt} temporarily unavailable
+      </span>
+    );
+  }
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+      className={className}
+    />
+  );
+}
 
 function useCountUp(target: number, start: boolean, durationMs = 1100) {
   const { reducedMotion, recruiterMode } = usePortfolio();
@@ -104,6 +140,9 @@ function DiagnosticRing({
 }
 
 export function Stats() {
+  const { theme } = usePortfolio();
+  const isDark = theme === "dark";
+  const statsTheme = isDark ? "tokyonight" : "default";
   const sectionRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [github, setGithub] = useState<GitHubStatsResponse>({
@@ -382,6 +421,131 @@ export function Stats() {
               </div>
             </div>
           </Reveal>
+        </div>
+
+        {/* External Widgets & Badges (hidden in Recruiter Mode) */}
+        <div className="hq-decorative space-y-6 mb-10">
+          {/* LeetCode Stats Card & Badge Showcase */}
+          <div className="armor-panel p-5 sm:p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-[var(--line)] pb-3">
+              <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent)]">
+                <TrendingUp className="h-4 w-4" aria-hidden="true" />
+                <span>LeetCode Statistics</span>
+              </h3>
+              <a
+                href="https://leetcode.com/professorauggie/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
+              >
+                @professorauggie
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+            <div className="grid gap-4 md:grid-cols-2 items-center">
+              <div className="border border-[var(--line)] bg-[var(--bg)] p-4 flex items-center justify-center min-h-[190px]">
+                <WidgetImage
+                  src={`https://leetcard.jacoblin.cool/professorauggie?theme=${isDark ? "dark" : "light"}`}
+                  alt="LeetCode Stats Card"
+                  className="max-w-full h-auto object-contain"
+                />
+              </div>
+              <div className="border border-[var(--line)] bg-[var(--bg)] p-4 flex items-center justify-center min-h-[190px]">
+                <WidgetImage
+                  src="https://leetcode-badge-showcase.vercel.app/api?username=professorauggie&theme=transparent&animated=true"
+                  alt="LeetCode Badge Showcase"
+                  className="max-w-full h-auto object-contain"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* GitHub Trophies, Stats Card & Streak Stats */}
+          <div className="armor-panel p-5 sm:p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-[var(--line)] pb-3">
+              <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent)]">
+                <Flame className="h-4 w-4" aria-hidden="true" />
+                <span>GitHub Trophies &amp; Streaks</span>
+              </h3>
+              <a
+                href="https://github.com/ProfessorAuggie"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
+              >
+                @ProfessorAuggie
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+            <div className="w-full overflow-x-auto border border-[var(--line)] bg-[var(--bg)] p-4 flex justify-center">
+              <WidgetImage
+                src={`https://github-profile-trophy-fork-two.vercel.app/?username=ProfessorAuggie&theme=${statsTheme}&margin-w=15&margin-h=15`}
+                alt="GitHub Profile Trophies"
+                className="max-w-full h-auto"
+              />
+            </div>
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="border border-[var(--line)] bg-[var(--bg)] p-4 flex items-center justify-center min-h-[160px]">
+                <WidgetImage
+                  src={`https://github-readme-stats.vercel.app/api?username=ProfessorAuggie&show_icons=true&theme=${statsTheme}&hide_border=true&bg_color=00000000`}
+                  alt="GitHub Stats Card"
+                  className="max-w-full h-auto object-contain"
+                />
+              </div>
+              <div className="border border-[var(--line)] bg-[var(--bg)] p-4 flex items-center justify-center min-h-[160px]">
+                <WidgetImage
+                  src={`https://github-readme-streak-stats.herokuapp.com/?user=ProfessorAuggie&theme=${statsTheme}&hide_border=true&background=transparent`}
+                  alt="GitHub Streak Stats"
+                  className="max-w-full h-auto object-contain"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Contest Ratings & Shields.io Badges */}
+          <div className="armor-panel p-5 sm:p-6 space-y-4">
+            <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent)] border-b border-[var(--line)] pb-3">
+              <Award className="h-4 w-4" aria-hidden="true" />
+              <span>Contest Ratings &amp; Badges</span>
+            </h3>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {[
+                {
+                  label: "LeetCode Standing",
+                  badge:
+                    "https://img.shields.io/badge/LeetCode-Top%204.5%25-orange?style=flat-square&logo=leetcode&logoColor=white",
+                  alt: "LeetCode Badge",
+                },
+                {
+                  label: "CodeChef Rating",
+                  badge:
+                    "https://img.shields.io/badge/CodeChef-3%E2%98%85%20(1650)-brown?style=flat-square&logo=codechef&logoColor=white",
+                  alt: "CodeChef Badge",
+                },
+                {
+                  label: "GitHub Contributions",
+                  badge: `https://img.shields.io/badge/GitHub-${github.commits}%20Commits-6366f1?style=flat-square&logo=github&logoColor=white`,
+                  alt: "GitHub Badge",
+                },
+                {
+                  label: "CodeStudio",
+                  badge:
+                    "https://img.shields.io/badge/CodeStudio-1924%20(Specialist)-f05a28?style=flat-square&logo=codingninjas&logoColor=white",
+                  alt: "CodeStudio Badge",
+                },
+              ].map(({ label, badge, alt }) => (
+                <div
+                  key={label}
+                  className="flex flex-col items-center justify-center gap-2.5 border border-[var(--line)] bg-[var(--bg)] p-3.5"
+                >
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)] text-center">
+                    {label}
+                  </span>
+                  <WidgetImage src={badge} alt={alt} className="h-5" />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Coding Profiles Grid */}
