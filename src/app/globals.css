@@ -161,11 +161,59 @@ header button[aria-label], dialog button[aria-label] { min-width: 44px; }
   aspect-ratio: 4 / 5;
   margin-inline: auto;
 }
-.hero-portrait img {
+#main-content .scan-frame {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(110deg, var(--surface) 30%, var(--accent-soft), var(--surface) 70%);
+  border-radius: 48% 48% 1.4rem 1.4rem;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: ew-resize;
+}
+.scan-frame img {
   object-fit: cover;
   object-position: center 25%;
-  border-radius: 48% 48% 1.4rem 1.4rem;
-  filter: grayscale(.8) sepia(.18);
+  pointer-events: none;
+}
+.scan-photo { filter: grayscale(.55) sepia(.15); }
+.scan-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #e0efff;
+  box-shadow: 0 0 12px 3px #6c97ff;
+  pointer-events: none;
+}
+.scan-control {
+  position: absolute;
+  bottom: -1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(95%, 16rem);
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding-inline: .9rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 2rem;
+  color: var(--ink);
+  font: 600 .8rem var(--font-mono);
+  white-space: nowrap;
+  z-index: 1;
+}
+.scan-control svg { color: var(--accent); flex-shrink: 0; }
+.scan-control input {
+  min-width: 0;
+  flex: 1;
+  height: 44px;
+  accent-color: var(--accent);
+  cursor: ew-resize;
 }
 .hero-portrait::after {
   content: "";

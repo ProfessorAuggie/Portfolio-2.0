@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
+import { PortraitScan } from "./PortraitScan";
 import React, { useEffect, useState } from "react";
-import { ArrowDown, Check, Copy, ArrowUpRight, Mail, ShieldCheck } from "lucide-react";
-import { CONTACT, HERO } from "@/data/portfolio";
+import { ArrowDown, Download, Check, Copy, ArrowUpRight, Mail, ShieldCheck } from "lucide-react";
+import { CONTACT, EXPERIENCE, HERO } from "@/data/portfolio";
 import { usePortfolio } from "@/components/PortfolioProvider";
 
 export function Hero() {
@@ -193,13 +193,11 @@ export function Hero() {
               )}
             </button>
           </div>
+          <a className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-ink" href="/api/resume-pdf" download="Vaibhav_Kushwaha_Resume.pdf">
+            <Download aria-hidden="true" size={16} /> Download résumé (PDF)
+          </a>
         </div>
-        <div className="hero-portrait">
-          <Image src="/images/vaibhav-portrait.webp" alt={HERO.name} fill priority sizes="(min-width: 640px) 368px, 78vw" />
-          <svg aria-hidden="true" className="hq-decorative absolute -right-[9%] top-[4%] w-1/4 text-accent" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
-            <path d="M40 8Q43 42 77 42Q44 47 43 81Q39 46 7 45Q40 41 40 8Z M79 65Q80 80 94 81Q79 82 78 97Q76 83 63 81Q78 78 79 65Z" />
-          </svg>
-        </div>
+        <PortraitScan />
       </div>
 
       {/* Bottom Telemetry Strip */}
@@ -226,6 +224,12 @@ export function Hero() {
             <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
+      </div>
+      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 mt-8">
+        <a href="#experience" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
+          <span className="font-mono text-xs uppercase tracking-wider text-ink">Experience ↘</span>
+          {EXPERIENCE.map(item => <span key={item.id}>{item.organization}</span>)}
+        </a>
       </div>
     </section>
   );

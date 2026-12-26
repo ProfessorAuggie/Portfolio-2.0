@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="480" viewBox="0 0 360 480" fill="none">
+  <defs>
+    <radialGradient id="film">
+      <stop stop-color="#24498b"/><stop offset="1" stop-color="#0c1528"/>
+    </radialGradient>
+    <linearGradient id="bone" x2=".24" y2="1">
+      <stop stop-color="#deeeff"/><stop offset=".55" stop-color="#89b8ff"/><stop offset="1" stop-color="#467adb"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" stroke="#9ecaff" stroke-opacity=".12"/>
+    </pattern>
+    <path id="vertebra" d="M-19 0Q0 4 19 0L25 6 17 9 16 15Q0 18-16 15L-17 9-25 6Z"/>
+    <g id="shoulder" stroke="#cee4ff" stroke-width="1.8" stroke-linejoin="round">
+      <path fill="url(#bone)" d="M174 368C155 341 124 359 89 337Q61 316 27 337L24 351Q47 344 68 352C94 370 125 361 142 375Q173 398 174 368Z"/>
+      <path fill="url(#bone)" d="M10 352Q35 335 53 362L42 392 29 394 4 480H-16L-4 384Q-14 363 10 352Z"/>
+      <path fill="url(#bone)" d="M170 390C104 350 51 365 47 403Q66 366 158 407Z M165 416C88 371 31 406 33 446Q62 391 162 434Z M164 445C75 398 28 452 29 477Q67 426 161 465Z M159 479Q84 439 41 481L58 490Q86 463 153 498Z"/>
+      <path d="M52 331Q84 328 95 347M135 385Q86 365 65 386M31 375L12 448" opacity=".65"/>
+    </g>
+    <g id="teeth" fill="url(#bone)" stroke="#193b7a" stroke-width="1.2">
+      <rect x="-6" width="12" height="15" rx="4"/>
+      <rect x="-5" y="15" width="10" height="11" rx="3"/>
+    </g>
+  </defs>
+  <path fill="url(#film)" d="M0 0H360V480H0Z"/>
+  <path fill="url(#grid)" d="M0 0H360V480H0Z"/>
+  <g fill="url(#bone)" stroke="#bddaff" stroke-width="1.4">
+    <use href="#vertebra" x="179" y="286"/>
+    <use href="#vertebra" x="179" y="304"/>
+    <use href="#vertebra" x="180" y="322"/>
+    <use href="#vertebra" x="180" y="340"/>
+    <use href="#vertebra" x="180" y="358"/>
+    <path d="M163 377Q180 366 197 377L189 404 191 472 180 487 169 472 171 404Z"/>
+  </g>
+  <use href="#shoulder"/><use href="#shoulder" transform="translate(360 0) scale(-1 1)"/>
+  <g transform="rotate(4 183 170)" stroke-linejoin="round">
+    <path d="M104 184Q66 65 165 44Q270 29 277 133L266 187 255 208 243 257 209 289Q188 306 149 288L114 257Z" fill="url(#bone)" stroke="#edf7ff" stroke-width="3"/>
+    <path d="M107 178L120 215 136 222 148 244 215 245 233 215 256 199 262 174 247 241 212 270 150 271 118 237Z" fill="#12244e"/>
+    <path d="M106 132Q142 107 180 136Q219 106 265 134L255 170 268 190 253 206 229 209 218 236Q183 254 145 236L134 210 111 205 99 185 111 170Z" fill="url(#bone)" stroke="#dbedff" stroke-width="2"/>
+    <g fill="#0c1b38" stroke="#4e86dd" stroke-width="4">
+      <path d="M118 155Q121 133 154 141Q181 146 166 174Q153 199 128 183Q114 175 118 155Z"/>
+      <path d="M248 155Q245 133 212 141Q185 146 200 174Q213 199 238 183Q252 175 248 155Z"/>
+      <path d="M183 178L169 207Q166 219 183 212Q201 219 197 207Z" stroke-width="2"/>
+    </g>
+    <g stroke="#90c7ff" stroke-width="3" stroke-linecap="round">
+      <path d="M144 155L136 162 144 169M151 169L158 155M225 155L233 162 225 169M218 155L211 169"/>
+    </g>
+    <g stroke="#eff8ff" stroke-width="2" stroke-linecap="round">
+      <path d="M112 119Q122 73 160 63M120 124Q144 114 167 127M204 127Q230 114 252 128M116 192L134 198M251 192L233 198M162 282Q182 291 204 280"/>
+      <path d="M184 44L177 61 185 68 179 76 187 84 183 104M179 75L163 82" opacity=".54"/>
+    </g>
+    <use href="#teeth" x="143" y="227" transform="rotate(16 143 227)"/>
+    <use href="#teeth" x="154" y="232" transform="rotate(10 154 232)"/>
+    <use href="#teeth" x="165" y="235"/><use href="#teeth" x="177" y="236"/>
+    <use href="#teeth" x="189" y="236"/><use href="#teeth" x="201" y="235"/>
+    <use href="#teeth" x="212" y="232" transform="rotate(-10 212 232)"/>
+    <use href="#teeth" x="223" y="227" transform="rotate(-16 223 227)"/>
+  </g>
+  <path d="M0 329L105 284 63 345 101 360 157 480M360 330L239 281 289 346 254 360 207 480M106 284L181 348 239 281M154 366L170 390 158 480M211 366L199 390 211 480M170 390H199" stroke="#bfdcff" stroke-width="2" opacity=".68"/>
+</svg>
