@@ -197,7 +197,7 @@ export function Hero() {
             <Download aria-hidden="true" size={16} /> Download résumé (PDF)
           </a>
         </div>
-        <PortraitScan />
+        <PortraitScan hero />
       </div>
 
       {/* Bottom Telemetry Strip */}

@@ -1,3 +1,4 @@
+import { PortraitScan } from "./PortraitScan";
 import Image from "next/image";
 import { Award, GraduationCap, MapPin, Terminal } from "lucide-react";
 import { ABOUT } from "@/data/portfolio";
@@ -132,27 +133,15 @@ export function About() {
 
             <Reveal delayMs={180}>
               <figure className="armor-panel overflow-hidden">
-                <div className="relative aspect-[3/4] w-full bg-[var(--bg)]">
-                  <Image
-                    src="/images/vaibhav-field.webp"
-                    alt="Vaibhav Kushwaha outdoors"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover object-top"
-                  />
-                  <div
-                    className="hq-decorative pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--bg)]/85 via-transparent to-transparent"
-                    aria-hidden="true"
-                  />
-                  <figcaption className="absolute inset-x-0 bottom-0 p-4 flex items-center justify-between gap-3 bg-[var(--bg)]/70 backdrop-blur-sm border-t border-[var(--line)]">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-strong)]">
-                      Field Photo // Origin File
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent)]">
-                      VK-01
-                    </span>
-                  </figcaption>
-                </div>
+                <PortraitScan />
+                <figcaption className="p-4 flex items-center justify-between gap-3 bg-[var(--bg)]/70 backdrop-blur-sm border-t border-[var(--line)]">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-strong)]">
+                    Field Photo // Origin File
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent)]">
+                    VK-01
+                  </span>
+                </figcaption>
               </figure>
             </Reveal>
           </div>

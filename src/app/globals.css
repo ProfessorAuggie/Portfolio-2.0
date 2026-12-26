@@ -179,7 +179,13 @@ header button[aria-label], dialog button[aria-label] { min-width: 44px; }
   object-position: center 25%;
   pointer-events: none;
 }
-.scan-photo { filter: grayscale(.55) sepia(.15); }
+.field-portrait {
+  position: relative;
+  aspect-ratio: 3 / 4;
+}
+#main-content .field-portrait .scan-frame { border-radius: 0; }
+.field-portrait .scan-control { bottom: 1rem; }
+#main-content .field-portrait .scan-frame:focus-visible { outline-offset: -4px; }
 .scan-line {
   position: absolute;
   top: 0;

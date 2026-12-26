@@ -5,7 +5,7 @@ import { useRef, useState, type PointerEvent } from "react";
 import { ScanLine } from "lucide-react";
 import { HERO } from "@/data/portfolio";
 
-export function PortraitScan() {
+export function PortraitScan({ hero = false }: { hero?: boolean }) {
   const [position, setPosition] = useState(0);
   const [preview, setPreview] = useState<number | null>(null);
   const [ready, setReady] = useState(false);
@@ -30,7 +30,7 @@ export function PortraitScan() {
   }
 
   return (
-    <div className="hero-portrait">
+    <div className={hero ? "hero-portrait" : "field-portrait"}>
       <button
         type="button"
         className="scan-frame"
@@ -53,8 +53,8 @@ export function PortraitScan() {
           setPreview(null);
         }}
       >
-        <Image src="/images/vaibhav-portrait.webp" alt={HERO.name} fill priority draggable={false}
-          sizes="(min-width: 640px) 368px, 78vw" className="scan-photo" />
+        <Image src="/images/vaibhav-field.webp" alt={`${HERO.name} outdoors`} fill priority={hero} draggable={false}
+          sizes={hero ? "(min-width: 640px) 368px, 78vw" : "(max-width: 1024px) 100vw, 40vw"} className="scan-photo" />
         {!failed && (
           <Image src="/images/vaibhav-scan.svg" fill unoptimized loading="eager" alt="" draggable={false}
             onLoad={() => setReady(true)} onError={() => setFailed(true)}
