@@ -140,7 +140,7 @@ function DiagnosticRing({
 }
 
 export function Stats() {
-  const { theme } = usePortfolio();
+  const { theme, reducedMotion } = usePortfolio();
   const isDark = theme === "dark";
   const statsTheme = isDark ? "tokyonight" : "default";
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -166,7 +166,7 @@ export function Stats() {
           observer.disconnect();
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -452,7 +452,7 @@ export function Stats() {
               </div>
               <div className="border border-[var(--line)] bg-[var(--bg)] p-4 flex items-center justify-center min-h-[190px]">
                 <WidgetImage
-                  src="https://leetcode-badge-showcase.vercel.app/api?username=professorauggie&theme=transparent&animated=true"
+                  src={`https://leetcode-badge-showcase.vercel.app/api?username=professorauggie&theme=transparent&animated=${!reducedMotion}`}
                   alt="LeetCode Badge Showcase"
                   className="max-w-full h-auto object-contain"
                 />
@@ -477,7 +477,7 @@ export function Stats() {
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
-            <div className="w-full overflow-x-auto border border-[var(--line)] bg-[var(--bg)] p-4 flex justify-center">
+            <div className="w-full min-w-0 border border-[var(--line)] bg-[var(--bg)] p-4 flex justify-center">
               <WidgetImage
                 src={`https://github-profile-trophy-fork-two.vercel.app/?username=ProfessorAuggie&theme=${statsTheme}&margin-w=15&margin-h=15`}
                 alt="GitHub Profile Trophies"

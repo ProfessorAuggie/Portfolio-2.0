@@ -86,7 +86,7 @@ export function Modal({
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className={`relative z-10 w-full ${maxWidthClass} max-h-[90vh] flex flex-col border border-[var(--line-strong)] bg-[var(--surface-elevated)] text-[var(--ink)] shadow-2xl focus:outline-none`}
+        className={`relative z-10 w-full ${maxWidthClass} max-h-[90dvh] rounded-2xl overflow-hidden flex flex-col border border-[var(--line-strong)] bg-[var(--surface-elevated)] text-[var(--ink)] shadow-2xl focus:outline-none`}
       >
         <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] px-5 py-4 sm:px-6">
           <div>
@@ -106,7 +106,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="shrink-0 inline-flex h-9 w-9 items-center justify-center border border-[var(--line)] text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+            className="shrink-0 inline-flex h-11 w-11 rounded-xl items-center justify-center border border-[var(--line)] text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
           >
             <X className="h-4 w-4" />
           </button>

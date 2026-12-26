@@ -15,7 +15,7 @@ export function SectionHeader({
           {code}
         </span>
       </div>
-      <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-[0.02em] text-[var(--ink-strong)] leading-[0.98]">
+      <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-.055em] text-[var(--ink-strong)] leading-[1.06]">
         {title}
       </h2>
       {subtitle && (

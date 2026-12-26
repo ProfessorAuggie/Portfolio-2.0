@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import React, { useEffect, useState } from "react";
-import { ArrowDown, Check, Copy, FolderKanban, ShieldCheck } from "lucide-react";
+import { ArrowDown, Check, Copy, ArrowUpRight, Mail, ShieldCheck } from "lucide-react";
 import { CONTACT, HERO } from "@/data/portfolio";
 import { usePortfolio } from "@/components/PortfolioProvider";
 
@@ -49,11 +50,11 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative min-h-screen flex flex-col justify-between overflow-hidden pt-20 pb-12 sm:pt-24 sm:pb-14 hq-grid-bg border-b border-[var(--line)]"
+      className="relative min-h-[92svh] flex flex-col justify-between overflow-hidden pt-20 pb-12 sm:pt-24 sm:pb-14 hq-grid-bg border-b border-[var(--line)]"
     >
       {/* Moving "VK" searchlight beam (hidden in Recruiter Mode) */}
       <div
-        className="hq-decorative pointer-events-none absolute inset-0 overflow-hidden"
+        className="hq-decorative pointer-events-none absolute inset-0 overflow-hidden opacity-50"
         aria-hidden="true"
       >
         {/* Atmospheric radial horizon glow */}
@@ -66,7 +67,7 @@ export function Hero() {
         />
 
         {/* Sweeping searchlight beam + original VK sky emblem */}
-        <div className="animate-vk-sweep absolute bottom-[110px] left-1/2 -translate-x-1/2 w-[560px] h-[680px] sm:w-[760px] sm:h-[820px] flex flex-col items-center justify-end">
+        <div className="animate-vk-sweep opacity-40 absolute bottom-[110px] left-[75%] -translate-x-1/2 w-[560px] h-[680px] sm:w-[760px] sm:h-[820px] flex flex-col items-center justify-end">
           {/* Sky projection ring */}
           <div className="absolute top-[8%] left-1/2 -translate-x-1/2 h-44 w-44 sm:h-60 sm:w-60 rounded-full border border-[var(--accent)]/40 bg-[var(--accent-soft)] flex items-center justify-center shadow-[0_0_90px_var(--accent-soft)]">
             <div className="h-[84%] w-[84%] rounded-full border border-[var(--accent)]/25 flex items-center justify-center">
@@ -125,11 +126,11 @@ export function Hero() {
       </div>
 
       {/* Foreground Content */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 my-auto py-8">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8 my-auto py-10 grid lg:grid-cols-[1.35fr_1fr] gap-14 items-center">
         <div className="max-w-4xl">
           {/* Status + Rotating tagline */}
-          <div className="flex flex-wrap items-center gap-3 mb-6">
-            <span className="inline-flex items-center gap-2 border border-[var(--line-strong)] bg-[var(--accent-soft)] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent)]">
+          <div className="flex flex-col items-start sm:flex-row sm:items-center gap-2 sm:gap-4 mb-5">
+            <span className="inline-flex items-center gap-2 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-ink">
               <span
                 className="h-2 w-2 rounded-full bg-[var(--accent)] animate-hq-pulse"
                 aria-hidden="true"
@@ -141,16 +142,21 @@ export function Hero() {
             </span>
           </div>
 
-          {/* Large Condensed Name */}
-          <h1 className="font-display text-6xl sm:text-8xl lg:text-[7.2rem] font-extrabold uppercase tracking-[0.015em] leading-[0.9] text-[var(--ink-strong)]">
-            {HERO.name}
+          <h1 className="text-[clamp(2.9rem,11vw,6.5rem)] lg:text-[clamp(5rem,7.5vw,6.5rem)] font-semibold tracking-[-.075em] leading-[.98]">
+            {HERO.name.split(" ")[0]}<br />
+            <span className="relative inline-block">
+              {HERO.name.split(" ").slice(1).join(" ")}
+              <svg aria-hidden="true" viewBox="0 0 360 18" className="hq-decorative absolute -bottom-[.16em] left-0 w-full text-accent" fill="none">
+                <path d="M3 15Q140 -4 357 8Q250 5 173 13" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+              </svg>
+            </span>
           </h1>
 
           {/* Rotating Role */}
-          <div className="mt-4 flex items-center gap-3">
+          <div className="mt-7 min-h-10 flex items-center gap-3">
             <span className="h-[2px] w-8 bg-[var(--accent)] shrink-0" aria-hidden="true" />
             <p
-              className="font-mono text-sm sm:text-lg font-medium text-[var(--accent)]"
+              className="font-mono text-sm sm:text-lg font-semibold text-ink sm:text-accent"
               aria-live="off"
             >
               {HERO.rotatingRoles[roleIndex]}
@@ -158,37 +164,22 @@ export function Hero() {
           </div>
 
           {/* Headline + Intro from docx */}
-          <p className="mt-6 text-xl sm:text-2xl font-medium text-[var(--ink-strong)] max-w-2xl leading-snug">
+          <p className="mt-3 text-lg sm:text-xl font-medium text-[var(--ink-strong)] max-w-2xl leading-snug">
             {HERO.headline}
           </p>
-          <p className="mt-3 text-base text-[var(--muted)] max-w-2xl leading-relaxed">
+          <p className="mt-2 text-base text-[var(--muted)] max-w-xl leading-relaxed">
             {HERO.intro}
           </p>
 
-          {/* Primary CTAs */}
-          <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-            <button
-              type="button"
-              onClick={() => openHireMe("skills")}
-              className="inline-flex items-center gap-2.5 bg-[var(--accent)] px-6 py-3.5 font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[var(--accent-contrast)] hover:brightness-110 transition-all shadow-[var(--glow)]"
-            >
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              Hire Me
-            </button>
-
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2.5 border border-[var(--line-strong)] bg-[var(--surface)]/90 px-6 py-3.5 font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[var(--ink-strong)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] transition-colors"
-            >
-              <FolderKanban className="h-4 w-4" aria-hidden="true" />
-              View Projects
+          <div className="hero-actions mt-7 grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5">
+            <a className="hero-primary" href="#projects">
+              View Projects <ArrowUpRight size={17} aria-hidden="true" />
             </a>
-
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 border border-[var(--line)] bg-[var(--surface)]/80 px-4 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
-            >
+            <a href="#contact"><Mail size={16} aria-hidden="true" />Contact</a>
+            <button type="button" onClick={() => openHireMe("skills")}>
+              <ShieldCheck size={16} aria-hidden="true" /> Hire Me
+            </button>
+            <button type="button" onClick={handleCopyEmail} aria-live="polite">
               {copied ? (
                 <>
                   <Check className="h-4 w-4 text-[var(--success)]" aria-hidden="true" />
@@ -203,12 +194,18 @@ export function Hero() {
             </button>
           </div>
         </div>
+        <div className="hero-portrait">
+          <Image src="/images/vaibhav-portrait.webp" alt={HERO.name} fill priority sizes="(min-width: 640px) 368px, 78vw" />
+          <svg aria-hidden="true" className="hq-decorative absolute -right-[9%] top-[4%] w-1/4 text-accent" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+            <path d="M40 8Q43 42 77 42Q44 47 43 81Q39 46 7 45Q40 41 40 8Z M79 65Q80 80 94 81Q79 82 78 97Q76 83 63 81Q78 78 79 65Z" />
+          </svg>
+        </div>
       </div>
 
       {/* Bottom Telemetry Strip */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-t border-[var(--line)] pt-6">
-          <div className="grid grid-cols-3 gap-4 sm:gap-10">
+          <div className="grid grid-cols-3 gap-3 sm:gap-8">
             {HERO.highlights.map((item) => (
               <div key={item.label}>
                 <div className="font-display text-3xl sm:text-4xl font-bold text-[var(--ink-strong)] leading-none">
@@ -223,7 +220,7 @@ export function Hero() {
 
           <a
             href="#about"
-            className="hidden sm:inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
+            className="hidden md:inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
           >
             <span>Scroll to Dossier</span>
             <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />

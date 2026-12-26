@@ -15,6 +15,12 @@ const NAV_ITEMS = [
   { id: "contact", label: "Contact" },
 ];
 
+function showMenu(dialog: HTMLDialogElement | null) {
+  if (!dialog) return;
+  dialog.showModal();
+  return () => dialog.close();
+}
+
 export function Navbar() {
   const { theme, toggleTheme, recruiterMode, toggleRecruiterMode, openHireMe } = usePortfolio();
   const [activeId, setActiveId] = useState<string>("");
@@ -62,13 +68,14 @@ export function Navbar() {
     if (!mobileOpen) return;
     const orig = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+    const desktop = window.matchMedia("(min-width: 80rem)");
+    const closeOnResize = () => {
+      if (desktop.matches) setMobileOpen(false);
     };
-    window.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", closeOnResize);
     return () => {
       document.body.style.overflow = orig;
-      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", closeOnResize);
     };
   }, [mobileOpen]);
 
@@ -76,7 +83,7 @@ export function Navbar() {
     setMobileOpen(false);
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+      el.scrollIntoView();
     }
   };
 
@@ -89,15 +96,15 @@ export function Navbar() {
             : "bg-[var(--bg)]/60 backdrop-blur-sm border-b border-transparent"
         }`}
       >
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Brand Monogram */}
           <button
             type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            onClick={() => window.scrollTo({ top: 0 })}
             aria-label="Scroll to top"
             className="flex items-center gap-2.5 group shrink-0"
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center border border-[var(--accent)] bg-[var(--accent-soft)] font-display text-base font-extrabold tracking-wider text-[var(--accent)] transition-colors group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-contrast)]">
+            <span className="inline-flex h-10 w-10 rounded-xl items-center justify-center border border-[var(--accent)] bg-[var(--accent-soft)] font-display text-base font-extrabold tracking-wider text-[var(--accent)] transition-colors group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-contrast)]">
               VK
             </span>
             <span className="hidden sm:inline font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-strong)]">
@@ -106,15 +113,16 @@ export function Navbar() {
           </button>
 
           {/* Desktop nav */}
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
+          <nav aria-label="Primary navigation" className="hidden xl:flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
               return (
                 <button
                   key={item.id}
                   type="button"
+                  aria-current={isActive ? "location" : undefined}
                   onClick={() => scrollTo(item.id)}
-                  className={`relative px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                  className={`relative px-3 py-1.5 text-sm font-medium transition-colors ${
                     isActive
                       ? "text-[var(--accent)]"
                       : "text-[var(--muted)] hover:text-[var(--ink-strong)]"
@@ -174,7 +182,7 @@ export function Navbar() {
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
-              className="lg:hidden inline-flex h-8 w-8 items-center justify-center border border-[var(--line)] text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+              className="xl:hidden inline-flex h-8 w-8 items-center justify-center border border-[var(--line)] text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -192,11 +200,12 @@ export function Navbar() {
 
       {/* Full-screen mobile menu */}
       {mobileOpen && (
-        <div
-          role="dialog"
+        <dialog
+          ref={showMenu}
+          onCancel={() => setMobileOpen(false)}
           aria-modal="true"
           aria-label="Mobile navigation menu"
-          className="fixed inset-0 z-50 flex flex-col bg-[var(--bg)] text-[var(--ink)] lg:hidden"
+          className="fixed inset-0 m-0 w-full max-w-none h-dvh max-h-none overflow-y-auto z-50 flex flex-col bg-[var(--bg)] text-[var(--ink)] xl:hidden"
         >
           <div className="flex h-14 items-center justify-between border-b border-[var(--line)] px-4">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
@@ -212,7 +221,7 @@ export function Navbar() {
             </button>
           </div>
 
-          <nav className="flex flex-1 flex-col justify-center gap-2 px-6">
+          <nav className="flex flex-1 shrink-0 flex-col justify-center gap-2 px-6">
             {NAV_ITEMS.map((item, idx) => (
               <button
                 key={item.id}
@@ -225,7 +234,7 @@ export function Navbar() {
                 <span className="font-mono text-xs text-[var(--muted)]">
                   0{idx + 1}
                 </span>
-                <span className="font-display text-4xl font-bold uppercase tracking-wide">
+                <span className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide">
                   {item.label}
                 </span>
               </button>
@@ -265,7 +274,7 @@ export function Navbar() {
               Recruiter Mode: {recruiterMode ? "ON" : "OFF"}
             </button>
           </div>
-        </div>
+        </dialog>
       )}
     </>
   );

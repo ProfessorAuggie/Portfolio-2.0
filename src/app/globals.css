@@ -22,48 +22,49 @@
 :root,
 html[data-theme="dark"] {
   --bg: #1e1e1c;
-  --surface: #252522;
-  --surface-elevated: #2d2d29;
+  --surface: #2a2a27;
+  --surface-elevated: #2a2a27;
   --ink: #d8cbb3;
-  --ink-strong: #efe6d5;
+  --ink-strong: #d8cbb3;
   --muted: #b5a992;
   --accent: #6c97ff;
-  --accent-contrast: #101420;
-  --accent-soft: rgba(108, 151, 255, 0.14);
+  --accent-contrast: #1e1e1c;
+  --accent-soft: rgba(108, 151, 255, 0.085);
   --line: rgba(216, 203, 179, 0.18);
   --line-strong: rgba(108, 151, 255, 0.45);
   --glow: 0 0 24px rgba(108, 151, 255, 0.22);
   --grid-color: rgba(108, 151, 255, 0.065);
-  --danger: #f87171;
-  --danger-bg: rgba(248, 113, 113, 0.12);
-  --success: #4ade80;
-  --success-bg: rgba(74, 222, 128, 0.12);
+  --danger: var(--ink);
+  --danger-bg: var(--accent-soft);
+  --success: var(--ink);
+  --success-bg: var(--accent-soft);
   color-scheme: dark;
 }
 
 html[data-theme="light"] {
-  --bg: #f3ede0;
-  --surface: #faf6ee;
-  --surface-elevated: #ffffff;
+  --bg: #d8cbb3;
+  --surface: #e3d8c4;
+  --surface-elevated: #e3d8c4;
   --ink: #1e1e1c;
-  --ink-strong: #121210;
-  --muted: #524d43;
+  --ink-strong: #1e1e1c;
+  --muted: #454239;
   --accent: #1f4fcc;
   --accent-contrast: #ffffff;
-  --accent-soft: rgba(31, 79, 204, 0.1);
+  --accent-soft: rgba(31, 79, 204, 0.055);
   --line: rgba(30, 30, 28, 0.18);
   --line-strong: rgba(31, 79, 204, 0.5);
   --glow: 0 10px 28px rgba(31, 79, 204, 0.14);
   --grid-color: rgba(31, 79, 204, 0.06);
-  --danger: #b91c1c;
-  --danger-bg: rgba(185, 28, 28, 0.09);
-  --success: #15803d;
-  --success-bg: rgba(21, 128, 61, 0.09);
+  --danger: var(--ink);
+  --danger-bg: var(--accent-soft);
+  --success: var(--ink);
+  --success-bg: var(--accent-soft);
   color-scheme: light;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
   overflow-x: clip;
 }
 
@@ -96,75 +97,106 @@ html[data-recruiter="true"] .font-display {
   letter-spacing: -0.015em;
 }
 
-/* Angled armour-like chamfered panel */
-.armor-panel {
+/* The portfolio shares a single surface treatment across sections. */
+.armor-panel, .armor-panel-sm {
   position: relative;
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--line);
-  clip-path: polygon(
-    14px 0%,
-    100% 0%,
-    100% calc(100% - 14px),
-    calc(100% - 14px) 100%,
-    0% 100%,
-    0% 14px
-  );
-  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+  border-radius: 1.25rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
+.armor-panel-sm { border-radius: .85rem; }
+.armor-panel:hover, .armor-panel-sm:hover { border-color: var(--line-strong); }
 
-.armor-panel-sm {
-  position: relative;
-  background: var(--surface);
+#main-content :where(section:not(#top)) { padding-block: clamp(3.5rem, 7vw, 6.5rem); }
+#main-content :where(div, article, a, p, h2, h3, li, span) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#main-content :is([class*="text-[10px]"], [class*="text-[11px]"]) {
+  font-size: .75rem;
+  line-height: 1.5;
+  letter-spacing: .06em;
+}
+:where(header, #main-content, footer, [role="dialog"], dialog) :is(button, a.border, a.inline-flex) {
+  min-height: 44px;
+  border-radius: .75rem;
+}
+button:not(:disabled) { cursor: pointer; }
+header button[aria-label], dialog button[aria-label] { min-width: 44px; }
+#contact :is(input, textarea) {
+  border-color: color-mix(in srgb, var(--ink) 55%, var(--bg));
+  border-radius: .75rem;
+  font-size: 1rem;
+}
+#contact ::placeholder { color: var(--muted); opacity: 1; }
+#main-content a:hover, footer a:hover { text-decoration: underline; text-underline-offset: .22em; }
+#main-content .hero-actions > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
   border: 1px solid var(--line);
-  clip-path: polygon(
-    10px 0%,
-    100% 0%,
-    100% calc(100% - 10px),
-    calc(100% - 10px) 100%,
-    0% 100%,
-    0% 10px
-  );
-  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+  border-radius: .8rem;
+  padding: .8rem .9rem;
+  font-size: .875rem;
+  font-weight: 600;
+  background: var(--surface);
+  transition: background-color .18s, border-color .18s, transform .18s;
 }
-
-.armor-panel:hover,
-.armor-panel-sm:hover {
-  border-color: var(--line-strong);
-  box-shadow: var(--glow);
+#main-content .hero-actions .hero-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
 }
-
-.armor-panel::before {
+#main-content .hero-actions > :hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+.hero-portrait {
+  position: relative;
+  width: min(78%, 23rem);
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
+}
+.hero-portrait img {
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 48% 48% 1.4rem 1.4rem;
+  filter: grayscale(.8) sepia(.18);
+}
+.hero-portrait::after {
   content: "";
   position: absolute;
-  top: 0;
-  left: 18px;
-  right: 18px;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--accent),
-    transparent
-  );
-  opacity: 0.45;
+  inset: -10px 9px 10px -10px;
+  border: 2px solid var(--accent);
+  border-radius: 49% 51% 1.6rem 1.6rem;
+  transform: rotate(-3deg);
   pointer-events: none;
+}
+html[data-recruiter="true"] .hero-portrait::after { display: none; }
+@media (max-width: 420px) {
+  #main-content .hero-actions > * { padding-inline: .4rem; font-size: .8125rem; }
+  #main-content .armor-panel:not(.overflow-hidden) { padding-inline: 1rem; }
 }
 
 /* Plain crisp cards in Recruiter Mode */
 html[data-recruiter="true"] .armor-panel,
 html[data-recruiter="true"] .armor-panel-sm {
-  clip-path: none;
   border-radius: 6px;
   box-shadow: none !important;
 }
 
-html[data-recruiter="true"] .armor-panel::before {
-  display: none;
+
+html[data-theme="light"] :is(button, span, div)[class*="bg-[var(--accent-soft)]"][class*="text-[var(--accent)]"]:not(:hover) {
+  color: var(--ink);
 }
 
 /* Accessible focus outline */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--accent) !important;
   outline-offset: 2px;
 }
 
@@ -223,23 +255,21 @@ html[data-recruiter="true"] .reveal {
   html {
     scroll-behavior: auto;
   }
-  .animate-vk-sweep,
-  .animate-hq-pulse {
-    animation: none !important;
-  }
+  #main-content .hero-actions > :hover { transform: none; }
   .reveal {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
-  .armor-panel,
-  .armor-panel-sm {
+  *, *::before, *::after {
     transition: none !important;
-  }
-  * {
+    animation: none !important;
     scroll-behavior: auto !important;
   }
 }
+
+/* Keep keyboard navigation visible during a scroll reveal. */
+.reveal:focus-within { opacity: 1; transform: none; transition: none; }
 
 /* Printable /resume styles */
 @media print {
