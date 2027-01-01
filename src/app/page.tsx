@@ -30,11 +30,11 @@ export default function HomePage() {
       <Navbar />
       <main id="main-content">
         <Hero />
+        <Projects />
         <About />
         <Skills />
         <Experience />
         <CurrentlyBuilding />
-        <Projects />
         <Stats />
         <Contact />
       </main>

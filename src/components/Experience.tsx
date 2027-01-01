@@ -28,16 +28,12 @@ export function Experience() {
     <section id="experience" className="relative py-20 sm:py-28 border-b border-[var(--line)]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 sm:mb-12">
-          <SectionHeader
-            code="TIMELINE // 03"
-            title="Mission Log"
-            subtitle="Internships and leadership roles — expand any mission for full operational notes."
-          />
+          <SectionHeader code="04" title="Experience" subtitle="Select a role to read about my work and responsibilities." />
 
           <div className="flex flex-wrap gap-2 md:mb-12">
             {(
               [
-                ["all", "All Missions"],
+                ["all", "All roles"],
                 ["internship", "Internships"],
                 ["leadership", "Leadership"],
               ] as const

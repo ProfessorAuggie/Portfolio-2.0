@@ -20,11 +20,7 @@ export function Skills() {
       className="relative py-20 sm:py-28 border-b border-[var(--line)] hq-grid-bg"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          code="LOADOUT // 02"
-          title="Gadget Belt"
-          subtitle="Filterable tool pouches grouped by engineering layer."
-        />
+        <SectionHeader code="03" title="Tools & skills" subtitle="Choose a category to explore my stack." />
 
         {/* Category filter tabs */}
         <div

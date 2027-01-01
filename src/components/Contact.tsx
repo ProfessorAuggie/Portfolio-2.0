@@ -51,7 +51,7 @@ export function Contact() {
 
       if (res.ok && data?.status === "ok") {
         setStatus("success");
-        setFeedback("Signal received and logged. I will reply as soon as I can.");
+        setFeedback("Thanks for your message. I’ll reply as soon as I can.");
         setName("");
         setEmail("");
         setMessage("");
@@ -60,23 +60,19 @@ export function Contact() {
         setStatus("error");
         setFeedback(
           data?.message ||
-            "Signal could not be confirmed by the server. Please email me directly."
+            "The server could not confirm receipt. Please email me directly."
         );
       }
     } catch {
       setStatus("error");
-      setFeedback("Network error while sending signal. Please try again or email directly.");
+      setFeedback("Network error while sending your message. Please try again or email directly.");
     }
   };
 
   return (
     <section id="contact" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          code="COMM LINK // 07"
-          title="Send A Signal"
-          subtitle="I'll reply as soon as I figure out why line 42 is throwing an error."
-        />
+        <SectionHeader code="07" title="Get in touch" subtitle="Have a project, a role or a question in mind?" />
 
         <div className="grid gap-8 lg:grid-cols-12 items-start">
           {/* Form */}
@@ -168,7 +164,7 @@ export function Contact() {
                 {status === "sending" && (
                   <div className="flex items-center gap-2.5 border border-[var(--line-strong)] bg-[var(--accent-soft)] px-4 py-3 font-mono text-xs text-[var(--accent)]">
                     <Loader2 className="h-4 w-4 animate-spin shrink-0" aria-hidden="true" />
-                    <span>Transmitting signal to HQ...</span>
+                    <span>Sending your message…</span>
                   </div>
                 )}
 
@@ -201,7 +197,7 @@ export function Contact() {
                   ) : (
                     <Send className="h-4 w-4" aria-hidden="true" />
                   )}
-                  <span>{status === "sending" ? "Sending..." : "Send Signal"}</span>
+                  <span>{status === "sending" ? "Sending..." : "Send message"}</span>
                 </button>
               </div>
             </form>

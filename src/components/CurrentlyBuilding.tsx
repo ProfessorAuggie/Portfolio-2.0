@@ -10,11 +10,7 @@ export function CurrentlyBuilding() {
       className="relative py-20 sm:py-28 border-b border-[var(--line)] hq-grid-bg"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          code="R&D BENCH // 04"
-          title="In The Lab"
-          subtitle="Active focus areas and engineering problems on the workbench."
-        />
+        <SectionHeader code="05" title="In the lab" subtitle="What I’m exploring right now." />
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {CURRENTLY_BUILDING.map((item, idx) => (

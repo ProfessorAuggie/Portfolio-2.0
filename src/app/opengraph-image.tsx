@@ -15,9 +15,9 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#1E1E1C",
+          backgroundColor: "#101010",
           padding: "56px 64px",
-          color: "#D8CBB3",
+          color: "#F5F2EB",
           fontFamily: "sans-serif",
           backgroundImage:
             "linear-gradient(rgba(108,151,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(108,151,255,0.08) 1px, transparent 1px)",
@@ -38,19 +38,19 @@ export default function OpengraphImage() {
               style={{
                 width: "52px",
                 height: "52px",
-                border: "2px solid #6C97FF",
+                border: "2px solid #316BFF",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 fontWeight: 800,
                 fontSize: "24px",
-                color: "#6C97FF",
+                color: "#316BFF",
               }}
             >
               VK
             </div>
-            <span style={{ fontSize: "20px", letterSpacing: "0.18em", color: "#6C97FF" }}>
-              CODER&apos;S HQ // DOSSIER
+            <span style={{ fontSize: "20px", letterSpacing: "0.18em", color: "#316BFF" }}>
+              SOFTWARE ENGINEER
             </span>
           </div>
           <span style={{ fontSize: "18px", opacity: 0.78 }}>@ProfessorAuggie</span>
@@ -60,7 +60,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: "84px", fontWeight: 800, letterSpacing: "-0.02em", lineHeight: 1 }}>
             VAIBHAV KUSHWAHA
           </div>
-          <div style={{ fontSize: "30px", color: "#6C97FF", fontWeight: 600 }}>
+          <div style={{ fontSize: "30px", color: "#316BFF", fontWeight: 600 }}>
             Java &amp; Spring Boot · Distributed Systems · 2,179+ DSA Solved
           </div>
           <div style={{ fontSize: "22px", opacity: 0.84, maxWidth: "900px" }}>

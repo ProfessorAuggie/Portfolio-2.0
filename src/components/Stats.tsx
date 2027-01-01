@@ -206,11 +206,7 @@ export function Stats() {
       className="relative py-20 sm:py-28 border-b border-[var(--line)] hq-grid-bg"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          code="DIAGNOSTICS // 06"
-          title="Suit Diagnostics"
-          subtitle="Coding volume, competitive ratings, and live GitHub activity synced from Codolio."
-        />
+        <SectionHeader code="06" title="Coding activity" subtitle="Problem solving, competitive ratings and GitHub activity." />
 
         {/* Primary Rings */}
         <div className="grid gap-5 grid-cols-2 lg:grid-cols-4 mb-8">

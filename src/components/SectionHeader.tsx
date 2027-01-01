@@ -8,21 +8,12 @@ export function SectionHeader({
   subtitle?: string;
 }) {
   return (
-    <div className="mb-10 sm:mb-12">
-      <div className="flex items-center gap-3 mb-3">
-        <span className="h-[2px] w-8 bg-[var(--accent)]" aria-hidden="true" />
-        <span className="font-mono text-xs uppercase tracking-[0.22em] text-[var(--accent)]">
-          {code}
-        </span>
+    <div className="section-heading">
+      <div className="flex items-baseline gap-4">
+        <span className="font-mono text-sm text-accent" aria-hidden="true">{code}</span>
+        <h2>{title}</h2>
       </div>
-      <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-.055em] text-[var(--ink-strong)] leading-[1.06]">
-        {title}
-      </h2>
-      {subtitle && (
-        <p className="mt-3 max-w-2xl text-base text-[var(--muted)] leading-relaxed">
-          {subtitle}
-        </p>
-      )}
+      {subtitle && <p className="max-w-xl text-muted leading-relaxed">{subtitle}</p>}
     </div>
   );
 }

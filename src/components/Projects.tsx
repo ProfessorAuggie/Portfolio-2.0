@@ -67,18 +67,14 @@ export function Projects() {
   return (
     <section id="projects" className="relative py-20 sm:py-28 border-b border-[var(--line)]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          code="ARCHIVES // 05"
-          title="Case Files"
-          subtitle="Select any case file to inspect the problem, architecture solution, challenges, and outcome."
-        />
+        <SectionHeader code="01" title="Selected work" subtitle="Explore the architecture, trade-offs and results behind each project." />
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="work-list">
           {PROJECTS.map((project, idx) => (
             <Reveal key={project.id} delayMs={idx * 60}>
-              <article className="armor-panel h-full flex flex-col overflow-hidden group">
+              <article className="work-row group">
                 {/* Visual / Schematic Header */}
-                <div className="relative border-b border-[var(--line)] bg-[var(--bg)]/60 px-6 pt-5 pb-3">
+                <div className="work-visual">
                   <div className="flex items-center justify-between gap-3 mb-2">
                     <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--accent)]">
                       {project.logo && (
@@ -97,7 +93,7 @@ export function Projects() {
                     </span>
                   </div>
                   {project.image ? (
-                    <div className="relative h-32 w-full overflow-hidden border border-[var(--line)] bg-[var(--bg)]">
+                    <div className="relative aspect-video w-full overflow-hidden border border-[var(--line)] bg-[var(--bg)]">
                       <Image
                         src={project.image}
                         alt={`${project.shortTitle} application preview`}
@@ -113,7 +109,7 @@ export function Projects() {
 
                 <div className="p-6 flex flex-1 flex-col justify-between gap-6">
                   <div>
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-[var(--ink-strong)] leading-tight group-hover:text-[var(--accent)] transition-colors">
+                    <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--ink-strong)] leading-tight group-hover:text-[var(--accent)] transition-colors">
                       {project.title}
                     </h3>
 
@@ -148,7 +144,7 @@ export function Projects() {
                       className="inline-flex items-center gap-2 bg-[var(--accent-soft)] border border-[var(--line-strong)] px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] transition-colors"
                     >
                       <FolderOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                      Open Case File
+                      View case study
                     </button>
 
                     <div className="flex items-center gap-3">

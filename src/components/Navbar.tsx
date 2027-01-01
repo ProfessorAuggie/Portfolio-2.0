@@ -6,11 +6,11 @@ import { Briefcase, Menu, Moon, Sun, X } from "lucide-react";
 import { usePortfolio } from "@/components/PortfolioProvider";
 
 const NAV_ITEMS = [
+  { id: "projects", label: "Projects" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
-  { id: "lab", label: "In the Lab" },
-  { id: "projects", label: "Projects" },
+  { id: "lab", label: "Lab" },
   { id: "stats", label: "Stats" },
   { id: "contact", label: "Contact" },
 ];
@@ -90,13 +90,13 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-200 ${
+        className={`site-nav fixed inset-x-0 top-3 z-40 transition-colors duration-200 ${
           scrolled
             ? "bg-[var(--bg)]/92 backdrop-blur-md border-b border-[var(--line)]"
             : "bg-[var(--bg)]/60 backdrop-blur-sm border-b border-transparent"
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Brand Monogram */}
           <button
             type="button"
@@ -104,12 +104,7 @@ export function Navbar() {
             aria-label="Scroll to top"
             className="flex items-center gap-2.5 group shrink-0"
           >
-            <span className="inline-flex h-10 w-10 rounded-xl items-center justify-center border border-[var(--accent)] bg-[var(--accent-soft)] font-display text-base font-extrabold tracking-wider text-[var(--accent)] transition-colors group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-contrast)]">
-              VK
-            </span>
-            <span className="hidden sm:inline font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-strong)]">
-              Vaibhav.HQ
-            </span>
+            <span className="text-2xl font-extrabold tracking-[-.07em]">VK<span className="text-[#316BFF]">.</span></span>
           </button>
 
           {/* Desktop nav */}
@@ -131,7 +126,7 @@ export function Navbar() {
                   {item.label}
                   {isActive && (
                     <span
-                      className="absolute inset-x-3 -bottom-[11px] h-[2px] bg-[var(--accent)]"
+                      className="absolute inset-x-3 bottom-0 h-[2px] bg-[var(--accent)]"
                       aria-hidden="true"
                     />
                   )}
@@ -209,7 +204,7 @@ export function Navbar() {
         >
           <div className="flex h-14 items-center justify-between border-b border-[var(--line)] px-4">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
-              Navigation // HUD
+              Explore
             </span>
             <button
               type="button"

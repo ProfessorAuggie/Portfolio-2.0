@@ -9,7 +9,7 @@ export function About() {
   return (
     <section id="about" className="relative py-20 sm:py-28 border-b border-[var(--line)]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader code="DOSSIER // 01" title={ABOUT.title} subtitle={ABOUT.subtitle} />
+        <SectionHeader code="02" title="About me" subtitle="From my first keystroke in 2008 to building distributed systems." />
 
         <div className="grid gap-10 lg:grid-cols-12 items-start">
           {/* Left: Hero Origin File text + Education + Certificates */}
@@ -80,7 +80,7 @@ export function About() {
               <div className="armor-panel overflow-hidden">
                 <div className="flex items-center justify-between border-b border-[var(--line)] px-4 py-2.5 bg-[var(--surface-elevated)]">
                   <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--accent)]">
-                    HQ Access Badge
+                    Profile
                   </span>
                   <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">
                     {ABOUT.idCard.clearance}

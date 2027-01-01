@@ -11,7 +11,7 @@ export function Footer() {
             © 2026 {HERO.name}. Built with Next.js, TypeScript &amp; Tailwind CSS.
           </p>
           <p className="font-mono text-[11px] text-[var(--muted)]">
-            Original Coder&apos;s HQ theme · All content verified from source dossier.
+            Designed and built by Vaibhav Kushwaha.
           </p>
         </div>
 

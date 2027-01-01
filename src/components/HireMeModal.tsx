@@ -40,7 +40,7 @@ export function HireMeModal({ resume }: { resume: Omit<ParsedResume, "rawTex"> }
               }`}
             >
               <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-              Arsenal
+              Skills
             </button>
             <button
               type="button"
