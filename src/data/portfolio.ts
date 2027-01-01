@@ -105,7 +105,7 @@ export const ABOUT = {
   title: "Origin File",
   subtitle: "Field dossier — unedited story from Chandigarh University to systems engineering.",
   paragraphs: [
-    "Hi! I am Vaibhav Kushwaha. I speak code and my blood group is C++. I fell in love with computers when I first pressed a key on the keyboard in 2006. Since then, I have been on a mission to turn caffeine into software. I have worked on multiple Computer Science projects and applications involving C++, C# and Java. I am deeply interested in Artificial Intelligence, Quantum Computing, and one day building my own version of JARVIS—hopefully with fewer bugs than Tony Stark had.",
+    "Hi! I am Vaibhav Kushwaha. I speak code and my blood group is C++. I fell in love with computers when I first pressed a key on the keyboard in 2008. Since then, I have been on a mission to turn caffeine into software. I have worked on multiple Computer Science projects and applications involving C++, C# and Java. I am deeply interested in Artificial Intelligence, Quantum Computing, and one day building my own version of JARVIS—hopefully with fewer bugs than Tony Stark had.",
     "I had completed my college and now want to apply my knowledge to real-world projects and innovations. I have a dream where one day disabled or illiterate people in my neighborhood will be able to use computers using only their voice and simple random commands. Why my neighborhood first? Because changing the world sounds great, but every big revolution starts with fixing a small problem close to home.",
     "I am looking forward to exploring the world of Computer Science and creating miracles through technology. Whether it's AI, Quantum Computing, scalable systems, or futuristic assistants, I love solving problems that make people say, \"Wait, that's actually possible?\"",
     "I know many people share an interest in Artificial Intelligence and emerging technologies, and I can’t wait to collaborate, learn, build, and occasionally argue about tabs versus spaces.",
@@ -118,7 +118,7 @@ export const ABOUT = {
     base: "Mohali, Punjab, India",
     specialization: "Java / Spring Boot / DSA",
     email: "professorauggie@gmail.com",
-    firstKeypress: "2006",
+    firstKeypress: "2008",
   },
   education: [
     {
